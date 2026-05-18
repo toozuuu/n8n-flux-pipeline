@@ -1,0 +1,119 @@
+{
+  "name": "Uncensored FLUX.2 Image Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e1f13b65-9852-4a00-b6ab-bc2a2db9ea67",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        460,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "prompt",
+              "value": "Two beautiful girls smiling, cinematic lighting, 8k resolution, photorealistic, Canon EOS R5"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5f3195f1-3e42-45e0-94e8-2895690b6a93",
+      "name": "Set Prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        680,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sachindilshan040--flux-2-klein-9b-api-fluxmodel-generate-web.modal.run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.prompt }}\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "id": "db0a8527-2c94-4ab7-baf0-6ce5c635ed94",
+      "name": "Generate via Modal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/.n8n/output/generated_image_{{ $now.toFormat('yyyyMMdd_HHmmss') }}.jpg",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "b1cd26e8-78c6-4d2a-a9f8-79532822a944",
+      "name": "Save to Local PC",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        460
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate via Modal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate via Modal": {
+      "main": [
+        [
+          {
+            "node": "Save to Local PC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f79b0c5f-cf60-4b8c-b98a-2c814b600ec0"
+}

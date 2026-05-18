@@ -1,0 +1,6 @@
+n8n_data/
+output/
+__pycache__/
+*.pyc
+.env
+.DS_Store
