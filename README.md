@@ -1,4 +1,4 @@
-# n8n-local: Uncensored FLUX.2 Image Generator
+# n8n-flux-pipeline: Uncensored FLUX.2 Image Generator
 
 This repository contains a complete, cost-effective architecture for generating high-quality, uncensored images from a local PC using [n8n](https://n8n.io/) and the serverless GPU platform [Modal](https://modal.com/).
 
